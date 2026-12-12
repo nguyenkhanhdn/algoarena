@@ -117,7 +117,7 @@ export const AICoachPanel: React.FC<AICoachPanelProps> = ({
       const fallbackMsg: CoachMessage = {
         id: 'coach-' + Date.now(),
         sender: 'coach',
-        text: `### 💡 Nhận xét từ Huấn luyện viên:\n- Kiểm tra độ phức tạp: Với $N = 10^5$, hãy đảm bảo thuật toán đạt $\\mathcal{O}(N \\log N)$ trở xuống.\n- Kiểm tra tràn số: Nếu là C++, chú ý dùng \`long long\` cho các biến tính tổng hoặc tích.\n- Kiểm tra trường hợp biên: $N=1$, giá trị âm, hoặc các phần tử giống nhau.`,
+        text: `### 💡 Nhận xét từ Huấn luyện viên:\n- Kiểm tra độ phức tạp: Với N = 10⁵, hãy đảm bảo thuật toán đạt O(N log N) trở xuống.\n- Kiểm tra tràn số: Nếu là C++, chú ý dùng \`long long\` cho các biến tính tổng hoặc tích.\n- Kiểm tra trường hợp biên: N=1, giá trị âm, hoặc các phần tử giống nhau.`,
         timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
       };
       setMessages((prev) => [...prev, fallbackMsg]);

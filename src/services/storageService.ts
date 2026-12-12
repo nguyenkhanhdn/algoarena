@@ -53,18 +53,38 @@ class StorageService {
   }
 
   private initializeData() {
-    // Load or set initial users
-    this.users = this.loadFromStorage('users', mockUsers);
+    // Load stored users and ensure built-in accounts always have current credentials
+    const storedUsers = this.loadFromStorage<User[]>('users', mockUsers);
+    const defaultUserMap = new Map(mockUsers.map((u) => [u.id, u]));
+    this.users = storedUsers.map((u) => {
+      const def = defaultUserMap.get(u.id);
+      if (def) {
+        return { ...u, password: u.password || def.password };
+      }
+      return u;
+    });
+    mockUsers.forEach((def) => {
+      if (!this.users.some((u) => u.id === def.id)) {
+        this.users.push(def);
+      }
+    });
+    this.saveToStorage('users', this.users);
 
-    // Merge default paths, topics, lessons, problems
+    // Load saved current user session
+    const savedUserId = this.loadFromStorage<string>('current_user_id', 'user-student-1');
+    if (this.users.some((u) => u.id === savedUserId)) {
+      this.currentUserId = savedUserId;
+    }
+
+    // Merge default paths, topics, lessons, problems (refresh built-in entries while preserving custom ones)
     const allTopics = [...mockTopics, ...supplementaryTopics];
     const allLessons = [...mockLessons, ...supplementaryLessons];
     const allProblems = [...mockProblems, ...extraProblems, ...supplementaryProblems];
 
     this.learningPaths = this.loadFromStorage('paths', mockLearningPaths);
-    this.topics = this.mergeById(this.loadFromStorage('topics', allTopics), allTopics);
-    this.lessons = this.mergeById(this.loadFromStorage('lessons', allLessons), allLessons);
-    this.problems = this.mergeById(this.loadFromStorage('problems', allProblems), allProblems);
+    this.topics = this.refreshBuiltInById(this.loadFromStorage('topics', allTopics), allTopics);
+    this.lessons = this.refreshBuiltInById(this.loadFromStorage('lessons', allLessons), allLessons);
+    this.problems = this.refreshBuiltInById(this.loadFromStorage('problems', allProblems), allProblems);
     this.contests = this.loadFromStorage('contests', mockContests);
     this.achievements = this.loadFromStorage('achievements', mockAchievements);
 
@@ -273,11 +293,10 @@ def binary_search(arr, x):
     this.solvedProblemIds = new Set(savedSolvedProblems);
   }
 
-  private mergeById<T extends { id: string }>(stored: T[], defaults: T[]): T[] {
-    const map = new Map<string, T>();
-    defaults.forEach((item) => map.set(item.id, item));
-    stored.forEach((item) => map.set(item.id, item));
-    return Array.from(map.values());
+  private refreshBuiltInById<T extends { id: string }>(stored: T[], defaults: T[]): T[] {
+    const defaultIds = new Set(defaults.map((item) => item.id));
+    const customItems = stored.filter((item) => !defaultIds.has(item.id));
+    return [...defaults, ...customItems];
   }
 
   private loadFromStorage<T>(key: string, defaultVal: T): T {
@@ -330,11 +349,17 @@ def binary_search(arr, x):
       };
     }
 
-    // If password provided and user has password, check match (or allow demo default)
-    if (password && found.password && found.password !== password) {
+    if (!password || !password.trim()) {
       return {
         success: false,
-        message: 'Mật khẩu không chính xác. Mật khẩu mặc định tài khoản mẫu là "123456".',
+        message: 'Vui lòng nhập mật khẩu để đăng nhập.',
+      };
+    }
+
+    if (found.password && found.password !== password) {
+      return {
+        success: false,
+        message: 'Mật khẩu không chính xác. Vui lòng kiểm tra lại.',
       };
     }
 

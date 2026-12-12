@@ -124,15 +124,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }, 600);
   };
 
-  const handleQuickLogin = (role: Role) => {
-    storageService.switchRole(role);
-    setSuccessMsg(`Đã đăng nhập nhanh với vai trò ${role}`);
-    setTimeout(() => {
-      onAuthSuccess();
-      onClose();
-    }, 400);
-  };
-
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-[#141418] border border-[#27272a] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl relative flex flex-col max-h-[90vh]">
@@ -238,7 +229,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="text-xs font-semibold text-zinc-300">Mật khẩu</label>
-                  <span className="text-[11px] text-zinc-500">Mặc định tài khoản mẫu: 123456</span>
                 </div>
                 <div className="relative">
                   <Lock className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -248,6 +238,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="Nhập mật khẩu..."
                     className="w-full bg-[#18181c] border border-zinc-700 focus:border-emerald-500 rounded-xl pl-9 pr-3 py-2.5 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none"
+                    required
                   />
                 </div>
               </div>
@@ -259,50 +250,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <KeyRound className="w-4 h-4" />
                 Đăng Nhập Ngay
               </button>
-
-              {/* Quick Login Section */}
-              <div className="pt-4 border-t border-zinc-800">
-                <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-2 text-center">
-                  Hoặc đăng nhập nhanh bằng tài khoản mẫu:
-                </span>
-                <div className="grid grid-cols-3 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleQuickLogin('STUDENT')}
-                    className="p-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-emerald-500/50 text-left transition group"
-                  >
-                    <div className="flex items-center gap-1.5 text-emerald-400 text-xs font-bold mb-0.5">
-                      <UserCheck className="w-3.5 h-3.5" />
-                      Học sinh
-                    </div>
-                    <div className="text-[10px] text-zinc-400 truncate">Hoàng Nam (10 Tin)</div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleQuickLogin('TEACHER')}
-                    className="p-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-blue-500/50 text-left transition group"
-                  >
-                    <div className="flex items-center gap-1.5 text-blue-400 text-xs font-bold mb-0.5">
-                      <GraduationCap className="w-3.5 h-3.5" />
-                      Giáo viên
-                    </div>
-                    <div className="text-[10px] text-zinc-400 truncate">Thầy Minh Đức</div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleQuickLogin('SUPER_ADMIN')}
-                    className="p-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-purple-500/50 text-left transition group"
-                  >
-                    <div className="flex items-center gap-1.5 text-purple-400 text-xs font-bold mb-0.5">
-                      <Shield className="w-3.5 h-3.5" />
-                      Admin
-                    </div>
-                    <div className="text-[10px] text-zinc-400 truncate">Ban Quản Trị</div>
-                  </button>
-                </div>
-              </div>
             </form>
           ) : (
             <form onSubmit={handleRegisterSubmit} className="space-y-3.5">

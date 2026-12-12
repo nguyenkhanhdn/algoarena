@@ -11,6 +11,7 @@ import {
   Code2,
   Compass,
   Cpu,
+  Eye,
   Flame,
   GraduationCap,
   LineChart,
@@ -27,7 +28,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { storageService } from '../../services/storageService';
-import { Problem, Topic } from '../../types';
+import { Problem, Submission, Topic } from '../../types';
+import { SubmissionCodeModal } from '../teacher/SubmissionCodeModal';
 
 interface ProgressTrackerProps {
   onSelectProblem?: (problem: Problem) => void;
@@ -53,6 +55,8 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({
 
   const [topicFilter, setTopicFilter] = useState<'ALL' | 'MASTERED' | 'IN_PROGRESS' | 'NOT_STARTED'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedSubmission, setSelectedSubmission] = useState<Submission | null>(null);
+  const canViewSourceCode = currentUser.role === 'TEACHER' || currentUser.role === 'SUPER_ADMIN';
 
   // Fetch real progress from storageService
   const progressData = storageService.getUserLearningProgress(selectedStudentId);
@@ -554,15 +558,26 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({
                     </div>
                   </div>
 
-                  <span
-                    className={`font-mono text-xs font-bold px-2 py-0.5 rounded shrink-0 ${
-                      isAC
-                        ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
-                        : 'bg-rose-950 text-rose-300 border border-rose-800'
-                    }`}
-                  >
-                    {isAC ? 'ACCEPTED' : sub.verdict}
-                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span
+                      className={`font-mono text-xs font-bold px-2 py-0.5 rounded ${
+                        isAC
+                          ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                          : 'bg-rose-950 text-rose-300 border border-rose-800'
+                      }`}
+                    >
+                      {isAC ? 'ACCEPTED' : sub.verdict}
+                    </span>
+                    {canViewSourceCode && (
+                      <button
+                        onClick={() => setSelectedSubmission(sub)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 text-[11px] font-semibold transition"
+                      >
+                        <Eye className="w-3 h-3 text-emerald-400" />
+                        Xem code
+                      </button>
+                    )}
+                  </div>
                 </div>
               );
             })}
@@ -575,6 +590,11 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({
           </div>
         </div>
       </div>
+
+      <SubmissionCodeModal
+        submission={selectedSubmission}
+        onClose={() => setSelectedSubmission(null)}
+      />
     </div>
   );
 };

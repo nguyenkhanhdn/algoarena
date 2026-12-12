@@ -102,7 +102,9 @@ export const ProblemSolver: React.FC<ProblemSolverProps> = ({
   const [isBookmarked, setIsBookmarked] = useState<boolean>(false);
   const [copiedSample, setCopiedSample] = useState<boolean>(false);
   const [copiedEditorialCode, setCopiedEditorialCode] = useState<boolean>(false);
-  const [editorialUnlocked, setEditorialUnlocked] = useState<boolean>(false);
+  const currentUser = storageService.getCurrentUser();
+  const isStaff = currentUser.role === 'TEACHER' || currentUser.role === 'SUPER_ADMIN';
+  const [editorialUnlocked, setEditorialUnlocked] = useState<boolean>(isStaff);
   const [showSnippetModal, setShowSnippetModal] = useState<boolean>(false);
   const [freopenNotification, setFreopenNotification] = useState<string | null>(null);
 

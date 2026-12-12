@@ -9,12 +9,12 @@ export const extraProblems: Problem[] = [
     slug: 'doan-con-co-tong-lon-nhat-kadane',
     difficulty: 'EASY',
     rating: 1100,
-    statement: `Cho dãy số nguyên $A = (A_1, A_2, \\dots, A_N)$.
-Hãy tìm một đoạn con liên tiếp không rỗng của $A$ sao cho tổng các phần tử trong đoạn là lớn nhất.`,
-    inputFormat: `Dòng 1: Số nguyên $N$ ($1 \\le N \\le 10^5$).
-Dòng 2: $N$ số nguyên $A_1, A_2, \\dots, A_N$ ($-10^9 \\le A_i \\le 10^9$).`,
+    statement: `Cho dãy số nguyên A = (A₁, A₂, ..., A_N).
+Hãy tìm một đoạn con liên tiếp không rỗng của A sao cho tổng các phần tử trong đoạn là lớn nhất.`,
+    inputFormat: `Dòng 1: Số nguyên N (1 ≤ N ≤ 10⁵).
+Dòng 2: N số nguyên A₁, A₂, ..., A_N (-10⁹ ≤ Aᵢ ≤ 10⁹).`,
     outputFormat: `In ra một số nguyên duy nhất là tổng lớn nhất tìm được.`,
-    constraints: `$N \\le 10^5, |A_i| \\le 10^9$. Thời gian $\\le 1.0$ giây.`,
+    constraints: `N ≤ 10⁵, |Aᵢ| ≤ 10⁹. Thời gian ≤ 1.0 giây.`,
     sampleInput: `6
 -2 1 -3 4 -1 2 1 -5 4`,
     sampleOutput: `6`,
@@ -56,13 +56,13 @@ if __name__ == "__main__":
     slug: 'chat-go-lay-moc-eko',
     difficulty: 'MEDIUM',
     rating: 1350,
-    statement: `Có $N$ cái cây với chiều cao $H_1, H_2, \\dots, H_N$. Một chiếc máy cưa được thiết lập ở độ cao $H$.
-Khi cưa hoạt động, tất cả phần ngọn của cây cao hơn $H$ sẽ bị cắt đi (mỗi cây bị cắt đi $H_i - H$ nếu $H_i > H$).
-Bác nông dân cần thu hoạch ít nhất $M$ mét gỗ. Hãy tìm độ cao $H$ lớn nhất để máy cưa thu hoạch được ít nhất $M$ mét gỗ.`,
-    inputFormat: `Dòng 1: Hai số nguyên $N$ và $M$ ($1 \\le N \\le 10^6, 1 \\le M \\le 2 \\times 10^9$).
-Dòng 2: $N$ số nguyên chiều cao cây $H_i$ ($1 \\le H_i \\le 10^9$).`,
-    outputFormat: `In ra độ cao nguyên $H$ lớn nhất thỏa mãn.`,
-    constraints: `$N \\le 10^6, M \\le 2 \\times 10^9$. Thời gian $\\le 1.0$ giây.`,
+    statement: `Có N cái cây với chiều cao H₁, H₂, ..., H_N. Một chiếc máy cưa được thiết lập ở độ cao H.
+Khi cưa hoạt động, tất cả phần ngọn của cây cao hơn H sẽ bị cắt đi (mỗi cây bị cắt đi Hᵢ - H nếu Hᵢ > H).
+Bác nông dân cần thu hoạch ít nhất M mét gỗ. Hãy tìm độ cao H lớn nhất để máy cưa thu hoạch được ít nhất M mét gỗ.`,
+    inputFormat: `Dòng 1: Hai số nguyên N và M (1 ≤ N ≤ 10⁶, 1 ≤ M ≤ 2 × 10⁹).
+Dòng 2: N số nguyên chiều cao cây Hᵢ (1 ≤ Hᵢ ≤ 10⁹).`,
+    outputFormat: `In ra độ cao nguyên H lớn nhất thỏa mãn.`,
+    constraints: `N ≤ 10⁶, M ≤ 2 × 10⁹. Thời gian ≤ 1.0 giây.`,
     sampleInput: `4 7
 20 15 10 17`,
     sampleOutput: `15`,
@@ -115,13 +115,13 @@ if __name__ == "__main__":
     slug: 'lich-xem-phim-toi-da',
     difficulty: 'EASY',
     rating: 1100,
-    statement: `Có $N$ bộ phim, bộ phim thứ $i$ bắt đầu lúc $A_i$ và kết thúc lúc $B_i$.
-Bạn chỉ có thể xem mỗi lần một bộ phim và không thể xem hai bộ phim có khoảng thời gian trùng nhau (nếu phim 1 kết thúc lúc $t$, phim 2 có thể bắt đầu lúc $t$).
+    statement: `Có N bộ phim, bộ phim thứ i bắt đầu lúc Aᵢ và kết thúc lúc Bᵢ.
+Bạn chỉ có thể xem mỗi lần một bộ phim và không thể xem hai bộ phim có khoảng thời gian trùng nhau (nếu phim 1 kết thúc lúc t, phim 2 có thể bắt đầu lúc t).
 Hãy tìm số lượng bộ phim tối đa bạn có thể xem trọn vẹn.`,
-    inputFormat: `Dòng 1: Số nguyên $N$ ($1 \\le N \\le 10^5$).
-$N$ dòng tiếp theo: Mỗi dòng gồm hai số nguyên $A_i, B_i$ ($1 \\le A_i < B_i \\le 10^9$).`,
+    inputFormat: `Dòng 1: Số nguyên N (1 ≤ N ≤ 10⁵).
+N dòng tiếp theo: Mỗi dòng gồm hai số nguyên Aᵢ, Bᵢ (1 ≤ Aᵢ < Bᵢ ≤ 10⁹).`,
     outputFormat: `In ra số lượng bộ phim tối đa.`,
-    constraints: `$N \\le 10^5, A_i, B_i \\le 10^9$.`,
+    constraints: `N ≤ 10⁵, Aᵢ, Bᵢ ≤ 10⁹.`,
     sampleInput: `3
 3 5
 4 9
@@ -171,15 +171,15 @@ if __name__ == "__main__":
     slug: 'kiem-tra-day-ngoac-dung',
     difficulty: 'BEGINNER',
     rating: 850,
-    statement: `Cho một xâu ký tự $S$ chỉ gồm các dấu ngoặc tròn \`(\` và \`)\`.
+    statement: `Cho một xâu ký tự S chỉ gồm các dấu ngoặc tròn \`(\` và \`)\`.
 Dãy ngoặc được coi là đúng nếu:
 1. Là xâu rỗng.
-2. Nếu $A$ đúng thì \`(A)\` cũng đúng.
-3. Nếu $A$ và $B$ đúng thì $AB$ cũng đúng.
-Hãy kiểm tra xem xâu $S$ có phải dãy ngoặc đúng hay không. In ra \`YES\` hoặc \`NO\`.`,
-    inputFormat: `Một dòng duy nhất chứa xâu $S$ ($1 \\le |S| \\le 10^5$).`,
+2. Nếu A đúng thì \`(A)\` cũng đúng.
+3. Nếu A và B đúng thì AB cũng đúng.
+Hãy kiểm tra xem xâu S có phải dãy ngoặc đúng hay không. In ra \`YES\` hoặc \`NO\`.`,
+    inputFormat: `Một dòng duy nhất chứa xâu S (1 ≤ |S| ≤ 10⁵).`,
     outputFormat: `In ra \`YES\` nếu đúng, ngược lại in ra \`NO\`.`,
-    constraints: `$|S| \\le 10^5$.`,
+    constraints: `|S| ≤ 10⁵.`,
     sampleInput: `(()())`,
     sampleOutput: `YES`,
     sampleExplanation: `Xâu có các cặp ngoặc đóng mở hợp lệ.`,
@@ -224,13 +224,13 @@ if __name__ == "__main__":
     slug: 'dem-so-luong-hon-dao-grid-dfs',
     difficulty: 'EASY',
     rating: 1100,
-    statement: `Bản đồ vùng biển kích thước $R \\times C$ gồm các ô đất liền \`1\` và ô nước biển \`0\`.
+    statement: `Bản đồ vùng biển kích thước R × C gồm các ô đất liền \`1\` và ô nước biển \`0\`.
 Một hòn đảo được định nghĩa là một nhóm các ô đất liền kết nối với nhau theo 4 hướng (trên, dưới, trái, phải).
 Hãy đếm số lượng hòn đảo trên bản đồ.`,
-    inputFormat: `Dòng 1: Hai số nguyên $R$ và $C$ ($1 \\le R, C \\le 500$).
-$R$ dòng tiếp theo: Mỗi dòng chứa một xâu độ dài $C$ gồm các ký tự \`0\` và \`1\`.`,
+    inputFormat: `Dòng 1: Hai số nguyên R và C (1 ≤ R, C ≤ 500).
+R dòng tiếp theo: Mỗi dòng chứa một xâu độ dài C gồm các ký tự \`0\` và \`1\`.`,
     outputFormat: `In ra một số nguyên là số hòn đảo.`,
-    constraints: `$R, C \\le 500$.`,
+    constraints: `R, C ≤ 500.`,
     sampleInput: `4 5
 11000
 11000
@@ -286,12 +286,12 @@ if __name__ == "__main__":
     slug: 'xau-con-chung-dai-nhat-lcs',
     difficulty: 'MEDIUM',
     rating: 1300,
-    statement: `Cho hai xâu ký tự $S$ và $T$. Hãy tìm độ dài của xâu con chung dài nhất của hai xâu này.
+    statement: `Cho hai xâu ký tự S và T. Hãy tìm độ dài của xâu con chung dài nhất của hai xâu này.
 Một xâu con thu được bằng cách xóa đi một số ký tự mà không làm thay đổi thứ tự tương đối của các ký tự còn lại.`,
-    inputFormat: `Dòng 1 chứa xâu $S$ ($1 \\le |S| \\le 2000$).
-Dòng 2 chứa xâu $T$ ($1 \\le |T| \\le 2000$).`,
+    inputFormat: `Dòng 1 chứa xâu S (1 ≤ |S| ≤ 2000).
+Dòng 2 chứa xâu T (1 ≤ |T| ≤ 2000).`,
     outputFormat: `In ra một số nguyên là độ dài lớn nhất tìm được.`,
-    constraints: `$|S|, |T| \\le 2000$. Thời gian $\\le 1.0$ giây.`,
+    constraints: `|S|, |T| ≤ 2000. Thời gian ≤ 1.0 giây.`,
     sampleInput: `abcde
 ace`,
     sampleOutput: `3`,
@@ -341,12 +341,12 @@ if __name__ == "__main__":
     slug: 'so-cach-buoc-len-cau-thang-n-bac',
     difficulty: 'BEGINNER',
     rating: 800,
-    statement: `Bạn đang đứng ở chân cầu thang có $N$ bậc. Mỗi bước bạn có thể bước $1$ bậc hoặc $2$ bậc.
-Hãy tính số cách khác nhau để bạn bước lên đến bậc thứ $N$.
-Vì kết quả có thể rất lớn, hãy in ra kết quả sau khi chia lấy dư cho $10^9 + 7$.`,
-    inputFormat: `Một số nguyên dương $N$ ($1 \\le N \\le 10^5$).`,
-    outputFormat: `In ra số cách modulo $10^9 + 7$.`,
-    constraints: `$N \\le 10^5$.`,
+    statement: `Bạn đang đứng ở chân cầu thang có N bậc. Mỗi bước bạn có thể bước 1 bậc hoặc 2 bậc.
+Hãy tính số cách khác nhau để bạn bước lên đến bậc thứ N.
+Vì kết quả có thể rất lớn, hãy in ra kết quả sau khi chia lấy dư cho 10⁹ + 7.`,
+    inputFormat: `Một số nguyên dương N (1 ≤ N ≤ 10⁵).`,
+    outputFormat: `In ra số cách modulo 10⁹ + 7.`,
+    constraints: `N ≤ 10⁵.`,
     sampleInput: `4`,
     sampleOutput: `5`,
     sampleExplanation: `5 cách: (1+1+1+1), (1+1+2), (1+2+1), (2+1+1), (2+2).`,

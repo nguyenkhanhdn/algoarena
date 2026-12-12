@@ -199,59 +199,15 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
               <div className="absolute right-0 mt-2 w-64 bg-[#18181c] border border-[#27272a] rounded-xl shadow-2xl p-2 z-50 text-xs">
                 <div className="px-3 py-2 border-b border-zinc-800 mb-1">
                   <span className="text-zinc-400 block text-[10px] uppercase font-bold">
-                    Chuyển đổi vai trò trải nghiệm:
+                    Tài khoản hiện tại:
                   </span>
-                  <span className="text-zinc-300 text-xs font-semibold">{currentUser.fullName}</span>
+                  <span className="text-zinc-100 text-xs font-semibold block">{currentUser.fullName}</span>
+                  <span className="text-[10px] text-zinc-400 block mt-0.5">
+                    {currentUser.email}
+                  </span>
                 </div>
 
-                <div className="space-y-1">
-                  <button
-                    onClick={() => handleSwitchUserRole('STUDENT')}
-                    className={`w-full text-left p-2 rounded-lg flex items-center gap-2.5 transition ${
-                      currentUser.role === 'STUDENT'
-                        ? 'bg-emerald-500/20 text-emerald-300 font-semibold'
-                        : 'hover:bg-zinc-800 text-zinc-300'
-                    }`}
-                  >
-                    <UserCheck className="w-4 h-4 text-emerald-400" />
-                    <div>
-                      <span className="block">Học sinh (Đội tuyển HSG)</span>
-                      <span className="text-[10px] text-zinc-400">Nguyễn Hoàng Nam • Lớp 11</span>
-                    </div>
-                  </button>
-
-                  <button
-                    onClick={() => handleSwitchUserRole('TEACHER')}
-                    className={`w-full text-left p-2 rounded-lg flex items-center gap-2.5 transition ${
-                      currentUser.role === 'TEACHER'
-                        ? 'bg-emerald-500/20 text-emerald-300 font-semibold'
-                        : 'hover:bg-zinc-800 text-zinc-300'
-                    }`}
-                  >
-                    <GraduationCap className="w-4 h-4 text-blue-400" />
-                    <div>
-                      <span className="block">Giáo viên / HLV Chuyên Tin</span>
-                      <span className="text-[10px] text-zinc-400">Thầy Trần Minh Tuấn</span>
-                    </div>
-                  </button>
-
-                  <button
-                    onClick={() => handleSwitchUserRole('SUPER_ADMIN')}
-                    className={`w-full text-left p-2 rounded-lg flex items-center gap-2.5 transition ${
-                      currentUser.role === 'SUPER_ADMIN'
-                        ? 'bg-emerald-500/20 text-emerald-300 font-semibold'
-                        : 'hover:bg-zinc-800 text-zinc-300'
-                    }`}
-                  >
-                    <Shield className="w-4 h-4 text-purple-400" />
-                    <div>
-                      <span className="block">Ban Quản Trị Hệ Thống</span>
-                      <span className="text-[10px] text-zinc-400">Lê Viết Hoàng • Admin</span>
-                    </div>
-                  </button>
-                </div>
-
-                <div className="pt-2 mt-1 border-t border-zinc-800 space-y-1">
+                <div className="pt-1 space-y-1">
                   <button
                     onClick={() => {
                       setIsRoleMenuOpen(false);
@@ -337,8 +293,13 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
         onAuthSuccess={() => {
+          const updatedUser = storageService.getCurrentUser();
           onRoleChanged();
-          onSelectTab('progress');
+          if (updatedUser.role === 'TEACHER' || updatedUser.role === 'SUPER_ADMIN') {
+            onSelectTab('teacher');
+          } else {
+            onSelectTab('progress');
+          }
         }}
         initialMode={authModalMode}
       />

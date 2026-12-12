@@ -290,7 +290,7 @@ export const BenchmarkTool: React.FC = () => {
         <div className="p-8 border border-dashed border-zinc-800 rounded-xl text-center space-y-3 bg-zinc-900/30">
           <Cpu className="w-8 h-8 text-emerald-400 mx-auto opacity-80" />
           <div className="text-xs text-zinc-300">
-            Chọn cỡ mẫu $N$ và nhấn <strong className="text-emerald-400">"Chạy Kiểm Thử"</strong> để bắt đầu đo đạc thời gian thực.
+            Chọn cỡ mẫu N và nhấn <strong className="text-emerald-400">"Chạy Kiểm Thử"</strong> để bắt đầu đo đạc thời gian thực.
           </div>
         </div>
       )}

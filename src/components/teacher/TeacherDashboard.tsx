@@ -2,9 +2,12 @@ import React, { useState } from 'react';
 import {
   Award,
   BarChart3,
+  BookOpen,
   Calendar,
   CheckCircle2,
   Clock,
+  Code2,
+  Eye,
   FileCheck,
   FilePlus,
   GraduationCap,
@@ -17,7 +20,9 @@ import {
   Users,
 } from 'lucide-react';
 import { storageService } from '../../services/storageService';
-import { Assignment, Contest, Difficulty, Problem } from '../../types';
+import { Assignment, Contest, Difficulty, Problem, Submission } from '../../types';
+import { ProblemSolutionModal } from './ProblemSolutionModal';
+import { SubmissionCodeModal } from './SubmissionCodeModal';
 
 interface TeacherDashboardProps {
   onProblemCreated?: (newProb: Problem) => void;
@@ -25,8 +30,16 @@ interface TeacherDashboardProps {
 
 export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onProblemCreated }) => {
   const [activeTab, setActiveTab] = useState<
-    'students' | 'assignments' | 'create_problem' | 'create_contest' | 'reports'
+    'students' | 'solutions' | 'submissions' | 'assignments' | 'create_problem' | 'create_contest' | 'reports'
   >('students');
+  const [selectedSubmission, setSelectedSubmission] = useState<Submission | null>(null);
+  const [selectedSolutionProblem, setSelectedSolutionProblem] = useState<Problem | null>(null);
+  const [solSearch, setSolSearch] = useState<string>('');
+  const [solTopicFilter, setSolTopicFilter] = useState<string>('ALL');
+  const [solDiffFilter, setSolDiffFilter] = useState<string>('ALL');
+  const [subSearch, setSubSearch] = useState<string>('');
+  const [subVerdictFilter, setSubVerdictFilter] = useState<string>('ALL');
+  const [subLangFilter, setSubLangFilter] = useState<'ALL' | 'cpp' | 'python'>('ALL');
 
   // New problem form states
   const [newTitle, setNewTitle] = useState<string>('');
@@ -60,8 +73,29 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onProblemCre
   const [contestSuccessMsg, setContestSuccessMsg] = useState<string>('');
 
   const allProblems = storageService.getProblems();
+  const allSubmissions = storageService.getSubmissions();
+  const filteredSubmissions = allSubmissions.filter((sub) => {
+    const q = subSearch.trim().toLowerCase();
+    const matchSearch =
+      !q ||
+      sub.userName.toLowerCase().includes(q) ||
+      (sub.problemTitle || sub.problemId).toLowerCase().includes(q);
+    const matchVerdict = subVerdictFilter === 'ALL' || sub.verdict === subVerdictFilter;
+    const matchLang = subLangFilter === 'ALL' || sub.language === subLangFilter;
+    return matchSearch && matchVerdict && matchLang;
+  });
 
   const topics = storageService.getTopics();
+  const filteredSolutionProblems = allProblems.filter((prob) => {
+    const q = solSearch.trim().toLowerCase();
+    const matchSearch =
+      !q ||
+      prob.title.toLowerCase().includes(q) ||
+      (prob.topicTitle || '').toLowerCase().includes(q);
+    const matchTopic = solTopicFilter === 'ALL' || prob.topicId === solTopicFilter;
+    const matchDiff = solDiffFilter === 'ALL' || prob.difficulty === solDiffFilter;
+    return matchSearch && matchTopic && matchDiff;
+  });
   const students = [
     {
       id: 's1',
@@ -192,6 +226,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onProblemCre
         <div className="flex flex-wrap items-center gap-2 bg-[#121214] p-1.5 rounded-xl border border-zinc-800">
           {[
             { id: 'students', label: 'Quản lý lớp học', icon: Users },
+            { id: 'solutions', label: 'Bài giải đề thi', icon: BookOpen },
+            { id: 'submissions', label: 'Bài nộp học sinh', icon: Code2 },
             { id: 'assignments', label: 'Bài tập & Chuyên đề', icon: FileCheck },
             { id: 'create_contest', label: 'Tổ chức Kỳ thi', icon: Trophy },
             { id: 'create_problem', label: 'Biên soạn đề mới', icon: FilePlus },
@@ -215,6 +251,246 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onProblemCre
           })}
         </div>
       </div>
+
+      {/* Tab: Official Problem Solutions & Test Cases */}
+      {activeTab === 'solutions' && (
+        <div className="space-y-4">
+          <div className="p-4 bg-[#18181c] border border-[#27272a] rounded-xl flex flex-wrap items-center justify-between gap-3">
+            <div className="relative flex-1 min-w-[220px]">
+              <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={solSearch}
+                onChange={(e) => setSolSearch(e.target.value)}
+                placeholder="Tìm theo tên bài tập hoặc chuyên đề..."
+                className="w-full bg-[#121214] border border-zinc-700 rounded-lg pl-9 pr-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <select
+                value={solTopicFilter}
+                onChange={(e) => setSolTopicFilter(e.target.value)}
+                className="bg-[#121214] border border-zinc-700 rounded-lg px-3 py-2 text-zinc-200 focus:outline-none"
+              >
+                <option value="ALL">Tất cả chuyên đề</option>
+                {topics.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.title}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={solDiffFilter}
+                onChange={(e) => setSolDiffFilter(e.target.value)}
+                className="bg-[#121214] border border-zinc-700 rounded-lg px-3 py-2 text-zinc-200 focus:outline-none"
+              >
+                <option value="ALL">Tất cả độ khó</option>
+                <option value="BEGINNER">BEGINNER</option>
+                <option value="EASY">EASY</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="HARD">HARD</option>
+                <option value="EXPERT">EXPERT</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="bg-[#18181c] border border-[#27272a] rounded-xl overflow-x-auto shadow-xl">
+            <div className="p-4 border-b border-[#27272a] flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-bold text-zinc-200 flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-emerald-400" />
+                Ngân hàng đề & Bài giải chuẩn ({filteredSolutionProblems.length} bài)
+              </h3>
+              <span className="text-[11px] text-zinc-400">
+                Bao gồm hướng dẫn giải, code mẫu Python / C++ và bộ test ẩn
+              </span>
+            </div>
+
+            <table className="w-full text-left text-xs text-zinc-300">
+              <thead className="bg-[#121215] text-zinc-400 uppercase font-semibold text-[11px] border-b border-[#27272a]">
+                <tr>
+                  <th className="py-3.5 px-4">Tên bài tập</th>
+                  <th className="py-3.5 px-4">Chuyên đề</th>
+                  <th className="py-3.5 px-4 text-center">Độ khó</th>
+                  <th className="py-3.5 px-4 text-center">Code mẫu</th>
+                  <th className="py-3.5 px-4 text-center">Số Test</th>
+                  <th className="py-3.5 px-4 text-right">Bài giải</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#27272a]">
+                {filteredSolutionProblems.map((prob) => (
+                  <tr key={prob.id} className="hover:bg-zinc-800/40 transition">
+                    <td className="py-3 px-4 font-semibold text-zinc-100">{prob.title}</td>
+                    <td className="py-3 px-4 text-zinc-400">{prob.topicTitle || 'Thuật toán'}</td>
+                    <td className="py-3 px-4 text-center">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 border border-zinc-700">
+                        {prob.difficulty}
+                      </span>
+                    </td>
+                    <td className="py-3 px-4 text-center font-mono text-[11px]">
+                      <div className="inline-flex items-center gap-1">
+                        {prob.solutionPython && (
+                          <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+                            PY
+                          </span>
+                        )}
+                        {prob.solutionCpp && (
+                          <span className="px-1.5 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800">
+                            C++
+                          </span>
+                        )}
+                        {!prob.solutionPython && !prob.solutionCpp && (
+                          <span className="text-zinc-500">—</span>
+                        )}
+                      </div>
+                    </td>
+                    <td className="py-3 px-4 text-center font-mono text-zinc-300">
+                      {prob.testCases?.length || 0}
+                    </td>
+                    <td className="py-3 px-4 text-right">
+                      <button
+                        onClick={() => setSelectedSolutionProblem(prob)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-600/40 text-xs font-semibold transition"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        Xem bài giải
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+                {filteredSolutionProblems.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="py-10 text-center text-zinc-500">
+                      Không tìm thấy bài tập nào phù hợp.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* Tab: Student Submissions Source Code Viewer */}
+      {activeTab === 'submissions' && (
+        <div className="space-y-4">
+          <div className="p-4 bg-[#18181c] border border-[#27272a] rounded-xl flex flex-wrap items-center justify-between gap-3">
+            <div className="relative flex-1 min-w-[220px]">
+              <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={subSearch}
+                onChange={(e) => setSubSearch(e.target.value)}
+                placeholder="Tìm theo tên học sinh hoặc tên bài tập..."
+                className="w-full bg-[#121214] border border-zinc-700 rounded-lg pl-9 pr-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <select
+                value={subLangFilter}
+                onChange={(e) => setSubLangFilter(e.target.value as 'ALL' | 'cpp' | 'python')}
+                className="bg-[#121214] border border-zinc-700 rounded-lg px-3 py-2 text-zinc-200 focus:outline-none"
+              >
+                <option value="ALL">Tất cả ngôn ngữ</option>
+                <option value="cpp">C++ 20</option>
+                <option value="python">Python 3</option>
+              </select>
+
+              <select
+                value={subVerdictFilter}
+                onChange={(e) => setSubVerdictFilter(e.target.value)}
+                className="bg-[#121214] border border-zinc-700 rounded-lg px-3 py-2 text-zinc-200 focus:outline-none"
+              >
+                <option value="ALL">Tất cả kết quả</option>
+                <option value="ACCEPTED">ACCEPTED (AC)</option>
+                <option value="WRONG_ANSWER">WRONG_ANSWER</option>
+                <option value="TIME_LIMIT_EXCEEDED">TIME_LIMIT_EXCEEDED</option>
+                <option value="RUNTIME_ERROR">RUNTIME_ERROR</option>
+                <option value="COMPILATION_ERROR">COMPILATION_ERROR</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="bg-[#18181c] border border-[#27272a] rounded-xl overflow-x-auto shadow-xl">
+            <div className="p-4 border-b border-[#27272a] flex items-center justify-between">
+              <h3 className="text-sm font-bold text-zinc-200 flex items-center gap-2">
+                <Code2 className="w-4 h-4 text-emerald-400" />
+                Danh sách mã nguồn bài nộp ({filteredSubmissions.length})
+              </h3>
+              <span className="text-[11px] text-zinc-400">
+                Chỉ Giáo viên và Quản trị viên có quyền xem mã nguồn học sinh
+              </span>
+            </div>
+
+            <table className="w-full text-left text-xs text-zinc-300">
+              <thead className="bg-[#121215] text-zinc-400 uppercase font-semibold text-[11px] border-b border-[#27272a]">
+                <tr>
+                  <th className="py-3.5 px-4">Học sinh</th>
+                  <th className="py-3.5 px-4">Bài tập</th>
+                  <th className="py-3.5 px-4 text-center">Ngôn ngữ</th>
+                  <th className="py-3.5 px-4 text-center">Kết quả</th>
+                  <th className="py-3.5 px-4 text-center">Điểm</th>
+                  <th className="py-3.5 px-4">Thời gian nộp</th>
+                  <th className="py-3.5 px-4 text-right">Mã nguồn</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#27272a]">
+                {filteredSubmissions.map((sub) => {
+                  const isAC = sub.verdict === 'ACCEPTED';
+                  return (
+                    <tr key={sub.id} className="hover:bg-zinc-800/40 transition">
+                      <td className="py-3 px-4 font-semibold text-zinc-100 whitespace-nowrap">
+                        {sub.userName}
+                      </td>
+                      <td className="py-3 px-4 text-zinc-200">
+                        {sub.problemTitle || sub.problemId}
+                      </td>
+                      <td className="py-3 px-4 text-center font-mono uppercase text-[11px]">
+                        {sub.language === 'cpp' ? 'C++ 20' : 'Python 3'}
+                      </td>
+                      <td className="py-3 px-4 text-center">
+                        <span
+                          className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
+                            isAC
+                              ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
+                              : 'bg-rose-950 text-rose-300 border-rose-800'
+                          }`}
+                        >
+                          {sub.verdict}
+                        </span>
+                      </td>
+                      <td className="py-3 px-4 text-center font-mono font-bold text-zinc-100">
+                        {sub.score}
+                      </td>
+                      <td className="py-3 px-4 text-zinc-400 whitespace-nowrap">
+                        {new Date(sub.submittedAt).toLocaleString('vi-VN')}
+                      </td>
+                      <td className="py-3 px-4 text-right">
+                        <button
+                          onClick={() => setSelectedSubmission(sub)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-600/40 text-xs font-semibold transition"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          Xem code
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+                {filteredSubmissions.length === 0 && (
+                  <tr>
+                    <td colSpan={7} className="py-10 text-center text-zinc-500">
+                      Không tìm thấy bài nộp nào phù hợp.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {/* Tab: Assignments Management */}
       {activeTab === 'assignments' && (
@@ -876,6 +1152,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onProblemCre
           </div>
         </div>
       )}
+
+      <ProblemSolutionModal
+        problem={selectedSolutionProblem}
+        onClose={() => setSelectedSolutionProblem(null)}
+      />
+
+      <SubmissionCodeModal
+        submission={selectedSubmission}
+        onClose={() => setSelectedSubmission(null)}
+      />
     </div>
   );
 };

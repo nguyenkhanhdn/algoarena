@@ -13,6 +13,7 @@ export const mockUsers: User[] = [
     id: 'user-student-1',
     username: 'hoangnam_coder',
     email: 'nam.nh@chuyentunhien.edu.vn',
+    password: 'Student@2026',
     fullName: 'Nguyễn Hoàng Nam',
     avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
     role: 'STUDENT',
@@ -36,6 +37,7 @@ export const mockUsers: User[] = [
     id: 'user-teacher-1',
     username: 'thay_duc_tin',
     email: 'ductm@chuyenamsterdam.edu.vn',
+    password: 'Teacher@2026',
     fullName: 'Thầy Trần Minh Đức',
     avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
     role: 'TEACHER',
@@ -50,6 +52,7 @@ export const mockUsers: User[] = [
     id: 'user-admin-1',
     username: 'admin_algoarena',
     email: 'admin@algoarena.edu.vn',
+    password: 'Admin@2026',
     fullName: 'Quản trị viên Hệ thống AlgoArena',
     avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150&auto=format&fit=crop&q=80',
     role: 'SUPER_ADMIN',
@@ -293,13 +296,13 @@ export const mockLessons: Lesson[] = [
 Hãy tưởng tượng bạn đang đoán một số bí mật trong khoảng từ 1 đến 100. Nếu người ra đề chỉ trả lời **"Lớn hơn"** hoặc **"Nhỏ hơn"**, chiến lược tối ưu nhất là luôn đoán số **ở chính giữa**:
 - Lần 1: Đoán 50. Nếu nhỏ hơn -> Khoảng còn lại [1..49]
 - Lần 2: Đoán 25. Nếu lớn hơn -> Khoảng còn lại [26..49]
-- Sau tối đa $\\approx \\log_2(100) \\approx 7$ lần hỏi, bạn luôn tìm ra đáp án!
+- Sau tối đa ≈ log₂(100) ≈ 7 lần hỏi, bạn luôn tìm ra đáp án!
 
 ### 2. Điều kiện áp dụng
 Dãy số phải có **tính đơn điệu** (Monotonicity) — tức là đã được sắp xếp tăng dần hoặc giảm dần.
 
 ### 3. Công thức tính chỉ số giữa an toàn
-Thay vì viết \`mid = (left + right) // 2\`, trong các ngôn ngữ có kiểu dữ liệu nguyên cố định như C++, phép cộng \`left + right\` có thể bị tràn số nếu $left + right > 2^{31}-1$.
+Thay vì viết \`mid = (left + right) // 2\`, trong các ngôn ngữ có kiểu dữ liệu nguyên cố định như C++, phép cộng \`left + right\` có thể bị tràn số nếu left + right > 2³¹-1.
 👉 **Chuẩn thi đấu:**
 \`\`\`cpp
 int mid = left + (right - left) / 2;
@@ -376,7 +379,7 @@ int main() {
     contestTips: [
       'Trong thư viện C++, hãy tận dụng std::lower_bound và std::upper_bound thay vì tự code lại.',
       'Trong Python, thư viện chuẩn có module bisect: bisect_left(arr, x) và bisect_right(arr, x).',
-      'Khi $N = 10^5$, thuật toán O(N) duyệt tuần tự sẽ mất ~0.05s, nhưng với $Q = 10^5$ truy vấn, $O(Q \\times N) = 10^{10}$ chắc chắn TLE (giới hạn 1s là $10^8$ phép tính). Chuyển sang $O(Q \\log N) \\approx 1.7 \\times 10^6$ phép tính chạy chỉ 0.02s.',
+      'Khi N = 10⁵, thuật toán O(N) duyệt tuần tự sẽ mất ~0.05s, nhưng với Q = 10⁵ truy vấn, O(Q × N) = 10¹⁰ chắc chắn TLE (giới hạn 1s là 10⁸ phép tính). Chuyển sang O(Q log N) ≈ 1.7 × 10⁶ phép tính chạy chỉ 0.02s.',
     ],
     visualizerType: 'BINARY_SEARCH',
     relatedProblemIds: ['prob-bs-search-val', 'prob-bs-first-occurrence', 'prob-bs-sqrt'],
@@ -389,21 +392,21 @@ int main() {
     order: 1,
     objectives: [
       'Hiểu cơ chế duyệt hai biến trỏ ngược chiều hoặc cùng chiều.',
-      'Biến đổi bài toán $O(N^2)$ tìm cặp số thành $O(N \\log N)$ hoặc $O(N)$.',
+      'Biến đổi bài toán O(N²) tìm cặp số thành O(N log N) hoặc O(N).',
       'Áp dụng thành thạo cho bài toán cặp số có tổng bằng S.',
     ],
     prerequisites: ['Mảng một chiều', 'Thuật toán sắp xếp cơ bản'],
     content: `
 ### 1. Ý tưởng cốt lõi (Core Idea)
-Xét bài toán: *Cho mảng số nguyên đã sắp xếp tăng dần, tìm hai số có tổng đúng bằng $S$.*
-- **Cách thô (Brute Force):** Dùng 2 vòng lặp lồng nhau thử mọi cặp $(i, j)$ -> Độ phức tạp $O(N^2)$. Nếu $N = 10^5$, số phép tính là $10^{10} \\rightarrow$ **TLE**.
+Xét bài toán: *Cho mảng số nguyên đã sắp xếp tăng dần, tìm hai số có tổng đúng bằng S.*
+- **Cách thô (Brute Force):** Dùng 2 vòng lặp lồng nhau thử mọi cặp (i, j) -> Độ phức tạp O(N²). Nếu N = 10⁵, số phép tính là 10¹⁰ → **TLE**.
 - **Kỹ thuật Hai con trỏ:**
-  - Đặt $left = 0$ (đầu mảng) và $right = N - 1$ (cuối mảng).
-  - Tính tổng hiện tại: $cur = A[left] + A[right]$.
-  - Nếu $cur == S$: Tìm thấy cặp nghiệm!
-  - Nếu $cur < S$: Cần tăng tổng lên, ta tăng $left = left + 1$.
-  - Nếu $cur > S$: Cần giảm tổng xuống, ta giảm $right = right - 1$.
-  - Vì mỗi bước hoặc $left$ tăng hoặc $right$ giảm, vòng lặp chỉ chạy tối đa $N$ bước $\\rightarrow O(N)$!
+  - Đặt left = 0 (đầu mảng) và right = N - 1 (cuối mảng).
+  - Tính tổng hiện tại: cur = A[left] + A[right].
+  - Nếu cur == S: Tìm thấy cặp nghiệm!
+  - Nếu cur < S: Cần tăng tổng lên, ta tăng left = left + 1.
+  - Nếu cur > S: Cần giảm tổng xuống, ta giảm right = right - 1.
+  - Vì mỗi bước hoặc left tăng hoặc right giảm, vòng lặp chỉ chạy tối đa N bước → O(N)!
 `,
     pseudocode: `HÀM TwoSumSorted(A, N, S):
     left = 0
@@ -468,25 +471,25 @@ bool hasPairWithSum(vector<int>& a, int target) {
     slug: 'mang-cong-don-prefix-sum',
     order: 1,
     objectives: [
-      'Hiểu cách tiền xử lý mảng $P$ trong $O(N)$.',
-      'Trả lời truy vấn tổng đoạn con từ $L$ đến $R$ trong thời gian tức thời $O(1)$.',
+      'Hiểu cách tiền xử lý mảng P trong O(N).',
+      'Trả lời truy vấn tổng đoạn con từ L đến R trong thời gian tức thời O(1).',
       'Mở rộng lên mảng 2 chiều (2D Prefix Sum) cho ma trận.',
     ],
     prerequisites: ['Mảng 1 chiều cơ bản'],
     content: `
 ### 1. Vấn đề thực tế
-Cho mảng $A$ gồm $N$ phần tử và $Q$ truy vấn, mỗi truy vấn hỏi: *Tính tổng các số từ vị trí $L$ đến $R$*.
-Nếu với mỗi truy vấn bạn dùng vòng lặp chạy từ $L$ đến $R$, mỗi truy vấn tốn $O(N) \\rightarrow$ Tổng thời gian $O(Q \\times N)$.
-Khi $N = 10^5, Q = 10^5 \\rightarrow 10^{10}$ thao tác $\\rightarrow$ **TLE nặng**.
+Cho mảng A gồm N phần tử và Q truy vấn, mỗi truy vấn hỏi: *Tính tổng các số từ vị trí L đến R*.
+Nếu với mỗi truy vấn bạn dùng vòng lặp chạy từ L đến R, mỗi truy vấn tốn O(N) → Tổng thời gian O(Q × N).
+Khi N = 10⁵, Q = 10⁵ → 10¹⁰ thao tác → **TLE nặng**.
 
 ### 2. Ý tưởng Mảng cộng dồn
-Xây dựng mảng $P$ trong đó $P[i]$ là tổng từ $A[1]$ đến $A[i]$:
-- $P[0] = 0$
-- $P[i] = P[i-1] + A[i]$ (với $i \\ge 1$)
+Xây dựng mảng P trong đó P[i] là tổng từ A[1] đến A[i]:
+- P[0] = 0
+- P[i] = P[i-1] + A[i] (với i ≥ 1)
 
-Khi muốn tính tổng đoạn $[L, R]$:
-$$\\text{Tổng}(L, R) = P[R] - P[L - 1]$$
-Chỉ mất đúng **1 phép trừ duy nhất** $\\rightarrow$ **$O(1)$**!
+Khi muốn tính tổng đoạn [L, R]:
+Tổng(L, R) = P[R] - P[L - 1]
+Chỉ mất đúng **1 phép trừ duy nhất** → **O(1)**!
 `,
     pseudocode: `HÀM BuildPrefixSum(A, N):
     Tạo mảng P kích thước N + 1 với P[0] = 0
@@ -546,7 +549,7 @@ int main() {
     spaceComplexity: 'O(N)',
     commonMistakes: [
       'Nhầm lẫn giữa chỉ số 0-based và 1-based (dẫn đến lấy P[L] thay vì P[L-1]).',
-      'Tràn số: Tổng các phần tử mảng có thể lên tới $10^5 \\times 10^9 = 10^{14}$ vượt quá kiểu int 32-bit (tối đa $2 \\times 10^9$). Phải dùng long long trong C++!',
+      'Tràn số: Tổng các phần tử mảng có thể lên tới 10⁵ × 10⁹ = 10¹⁴ vượt quá kiểu int 32-bit (tối đa 2 × 10⁹). Phải dùng long long trong C++!',
     ],
     contestTips: [
       'Gặp bài toán có nhiều truy vấn trên mảng tĩnh không đổi giá trị, phản xạ đầu tiên luôn là: Liệu có dùng được Prefix Sum không?',
@@ -667,9 +670,9 @@ void bfs(int start, const vector<vector<int>>& adj, int n) {
     prerequisites: ['Mảng 1 chiều'],
     content: `
 ### So sánh các thuật toán sắp xếp
-- **Bubble Sort (Sắp xếp nổi bọt):** $O(N^2)$, liên tục đổi chỗ 2 phần tử liền kề nếu ngược thứ tự.
-- **Selection Sort (Sắp xếp chọn):** $O(N^2)$, tìm phần tử nhỏ nhất đặt về đầu.
-- **Merge Sort / Quick Sort:** $O(N \\log N)$, chuẩn mực cho các hàm \`sort()\` hiện đại.
+- **Bubble Sort (Sắp xếp nổi bọt):** O(N²), liên tục đổi chỗ 2 phần tử liền kề nếu ngược thứ tự.
+- **Selection Sort (Sắp xếp chọn):** O(N²), tìm phần tử nhỏ nhất đặt về đầu.
+- **Merge Sort / Quick Sort:** O(N log N), chuẩn mực cho các hàm \`sort()\` hiện đại.
 `,
     pseudocode: `BubbleSort(A):
     for i = 0 to n - 1:
@@ -720,13 +723,13 @@ void sortCustom(vector<pair<int, int>>& points) {
     prerequisites: ['Đệ quy có nhớ', 'Mảng 2 chiều'],
     content: `
 ### 1. Đặt bài toán
-Bạn có một chiếc balo có thể chứa tối đa trọng lượng $W$. Có $N$ món đồ, món thứ $i$ có trọng lượng $w_i$ và giá trị $v_i$. Mỗi món chỉ được chọn tối đa **1 lần** (0 hoặc 1).
-Hãy chọn các món đồ sao cho tổng trọng lượng không vượt quá $W$ và tổng giá trị thu được là **lớn nhất**.
+Bạn có một chiếc balo có thể chứa tối đa trọng lượng W. Có N món đồ, món thứ i có trọng lượng wᵢ và giá trị vᵢ. Mỗi món chỉ được chọn tối đa **1 lần** (0 hoặc 1).
+Hãy chọn các món đồ sao cho tổng trọng lượng không vượt quá W và tổng giá trị thu được là **lớn nhất**.
 
 ### 2. Công thức quy hoạch động
-Gọi $dp[w]$ là giá trị lớn nhất có thể thu được với balo sức chứa $w$:
-Với mỗi món đồ $(w_i, v_i)$, ta duyệt $w$ từ $W$ **ngược về** $w_i$:
-$$dp[w] = \\max(dp[w], dp[w - w_i] + v_i)$$
+Gọi dp[w] là giá trị lớn nhất có thể thu được với balo sức chứa w:
+Với mỗi món đồ (wᵢ, vᵢ), ta duyệt w từ W **ngược về** wᵢ:
+dp[w] = max(dp[w], dp[w - wᵢ] + vᵢ)
 *Tại sao phải duyệt ngược?* Để đảm bảo mỗi món đồ chỉ được chọn một lần duy nhất!
 `,
     pseudocode: `HÀM Knapsack(W, weights, values, N):
@@ -788,12 +791,12 @@ export const mockProblems: Problem[] = [
     fileIoName: 'TIMSO',
     difficulty: 'EASY',
     rating: 900,
-    statement: `Cho một dãy số nguyên $A$ gồm $N$ phần tử đã được sắp xếp tăng dần và một số nguyên $X$.
-Nhiệm vụ của bạn là kiểm tra xem số $X$ có xuất hiện trong dãy $A$ hay không. Nếu có, in ra chỉ số (1-based) của phần tử đó; nếu có nhiều phần tử bằng $X$, in ra chỉ số đầu tiên. Nếu không có, in ra \`-1\`.`,
-    inputFormat: `Dòng 1 chứa hai số nguyên $N$ và $X$ ($1 \\le N \\le 10^5, -10^9 \\le X \\le 10^9$).
-Dòng 2 chứa $N$ số nguyên $A_1, A_2, \\dots, A_N$ ($-10^9 \\le A_i \\le 10^9$).`,
+    statement: `Cho một dãy số nguyên A gồm N phần tử đã được sắp xếp tăng dần và một số nguyên X.
+Nhiệm vụ của bạn là kiểm tra xem số X có xuất hiện trong dãy A hay không. Nếu có, in ra chỉ số (1-based) của phần tử đó; nếu có nhiều phần tử bằng X, in ra chỉ số đầu tiên. Nếu không có, in ra \`-1\`.`,
+    inputFormat: `Dòng 1 chứa hai số nguyên N và X (1 ≤ N ≤ 10⁵, -10⁹ ≤ X ≤ 10⁹).
+Dòng 2 chứa N số nguyên A₁, A₂, ..., A_N (-10⁹ ≤ Aᵢ ≤ 10⁹).`,
     outputFormat: `In ra chỉ số 1-based tìm được, hoặc \`-1\` nếu không tồn tại.`,
-    constraints: `$N \\le 10^5, |A_i|, |X| \\le 10^9$. Thời gian chạy $\\le 1.0$ giây.`,
+    constraints: `N ≤ 10⁵, |Aᵢ|, |X| ≤ 10⁹. Thời gian chạy ≤ 1.0 giây.`,
     sampleInput: `5 12
 2 5 8 12 19`,
     sampleOutput: `4`,
@@ -877,13 +880,13 @@ int main() {
     slug: 'cap-so-co-tong-bang-s',
     difficulty: 'EASY',
     rating: 1000,
-    statement: `Cho một dãy số nguyên $A$ gồm $N$ phần tử và một số nguyên $S$.
-Hãy tìm hai vị trí phân biệt $i$ và $j$ ($1 \\le i < j \\le N$) sao cho $A_i + A_j = S$.
+    statement: `Cho một dãy số nguyên A gồm N phần tử và một số nguyên S.
+Hãy tìm hai vị trí phân biệt i và j (1 ≤ i < j ≤ N) sao cho Aᵢ + Aⱼ = S.
 Nếu có nhiều cặp thỏa mãn, in ra một cặp bất kỳ. Nếu không có cặp nào, in ra \`-1\`.`,
-    inputFormat: `Dòng đầu tiên chứa hai số nguyên $N$ và $S$ ($2 \\le N \\le 10^5, -10^9 \\le S \\le 10^9$).
-Dòng thứ hai chứa $N$ số nguyên $A_1, A_2, \\dots, A_N$ ($-10^9 \\le A_i \\le 10^9$).`,
-    outputFormat: `In ra hai số nguyên là hai giá trị $A_i, A_j$ thỏa mãn tổng bằng $S$ cách nhau bởi dấu cách, hoặc \`-1\` nếu không tìm thấy.`,
-    constraints: `$2 \\le N \\le 10^5, |A_i|, |S| \\le 10^9$. Thời gian $\\le 1.0$ giây.`,
+    inputFormat: `Dòng đầu tiên chứa hai số nguyên N và S (2 ≤ N ≤ 10⁵, -10⁹ ≤ S ≤ 10⁹).
+Dòng thứ hai chứa N số nguyên A₁, A₂, ..., A_N (-10⁹ ≤ Aᵢ ≤ 10⁹).`,
+    outputFormat: `In ra hai số nguyên là hai giá trị Aᵢ, Aⱼ thỏa mãn tổng bằng S cách nhau bởi dấu cách, hoặc \`-1\` nếu không tìm thấy.`,
+    constraints: `2 ≤ N ≤ 10⁵, |Aᵢ|, |S| ≤ 10⁹. Thời gian ≤ 1.0 giây.`,
     sampleInput: `5 14
 2 7 11 12 3`,
     sampleOutput: `3 11`,
@@ -938,15 +941,15 @@ if __name__ == "__main__":
     fileIoName: 'TONGDOAN',
     difficulty: 'BEGINNER',
     rating: 800,
-    statement: `Cho dãy số nguyên $A$ gồm $N$ phần tử và $Q$ truy vấn.
-Mỗi truy vấn gồm hai chỉ số $L$ và $R$ ($1 \\le L \\le R \\le N$).
-Yêu cầu: Với mỗi truy vấn, hãy tính tổng các phần tử từ $A_L$ đến $A_R$, tức là:
-$$S = \\sum_{i=L}^{R} A_i$$`,
-    inputFormat: `Dòng đầu tiên chứa hai số nguyên $N, Q$ ($1 \\le N, Q \\le 10^5$).
-Dòng thứ hai chứa $N$ số nguyên $A_1, A_2, \\dots, A_N$ ($-10^9 \\le A_i \\le 10^9$).
-$Q$ dòng tiếp theo, mỗi dòng chứa hai số nguyên $L, R$.`,
+    statement: `Cho dãy số nguyên A gồm N phần tử và Q truy vấn.
+Mỗi truy vấn gồm hai chỉ số L và R (1 ≤ L ≤ R ≤ N).
+Yêu cầu: Với mỗi truy vấn, hãy tính tổng các phần tử từ A_L đến A_R, tức là:
+S = Σ(i=L → R) Aᵢ`,
+    inputFormat: `Dòng đầu tiên chứa hai số nguyên N, Q (1 ≤ N, Q ≤ 10⁵).
+Dòng thứ hai chứa N số nguyên A₁, A₂, ..., A_N (-10⁹ ≤ Aᵢ ≤ 10⁹).
+Q dòng tiếp theo, mỗi dòng chứa hai số nguyên L, R.`,
     outputFormat: `Với mỗi truy vấn, in ra kết quả trên một dòng.`,
-    constraints: `$N, Q \\le 10^5, |A_i| \\le 10^9$. Lưu ý tổng có thể vượt quá kiểu 32-bit int.`,
+    constraints: `N, Q ≤ 10⁵, |Aᵢ| ≤ 10⁹. Lưu ý tổng có thể vượt quá kiểu 32-bit int.`,
     sampleInput: `5 3
 2 4 6 8 10
 1 3
@@ -1006,17 +1009,17 @@ if __name__ == "__main__":
     fileIoName: 'MECUNG',
     difficulty: 'MEDIUM',
     rating: 1300,
-    statement: `Bạn đang ở vị trí xuất phát $(1, 1)$ trong một mê cung kích thước $R \\times C$.
+    statement: `Bạn đang ở vị trí xuất phát (1, 1) trong một mê cung kích thước R × C.
 Mỗi ô trong mê cung có thể là:
 - Ký tự \`.\`: Đường đi an toàn.
 - Ký tự \`#\`: Bức tường đá không thể đi qua.
 
 Từ một ô, bạn có thể di chuyển sang 4 ô kề cạnh (trên, dưới, trái, phải).
-Hãy tìm số bước di chuyển ít nhất để đi từ ô xuất phát $(1, 1)$ đến lối thoát tại ô $(R, C)$. Nếu không có cách nào thoát ra được, in ra \`-1\`.`,
-    inputFormat: `Dòng 1 chứa hai số nguyên $R$ và $C$ ($1 \\le R, C \\le 500$).
-$R$ dòng tiếp theo, mỗi dòng chứa một xâu độ dài $C$ chỉ gồm các ký tự \`.\` và \`#\`. Ô $(1, 1)$ và $(R, C)$ luôn là \`.\`.`,
+Hãy tìm số bước di chuyển ít nhất để đi từ ô xuất phát (1, 1) đến lối thoát tại ô (R, C). Nếu không có cách nào thoát ra được, in ra \`-1\`.`,
+    inputFormat: `Dòng 1 chứa hai số nguyên R và C (1 ≤ R, C ≤ 500).
+R dòng tiếp theo, mỗi dòng chứa một xâu độ dài C chỉ gồm các ký tự \`.\` và \`#\`. Ô (1, 1) và (R, C) luôn là \`.\`.`,
     outputFormat: `In ra số bước di chuyển ít nhất, hoặc \`-1\` nếu không đến được.`,
-    constraints: `$1 \\le R, C \\le 500$. Thời gian $\\le 1.0$ giây.`,
+    constraints: `1 ≤ R, C ≤ 500. Thời gian ≤ 1.0 giây.`,
     sampleInput: `4 5
 ..#..
 #...#
@@ -1080,15 +1083,15 @@ if __name__ == "__main__":
     slug: 'balo-0-1-knapsack',
     difficulty: 'MEDIUM',
     rating: 1400,
-    statement: `Có $N$ món đồ vật được đánh số từ $1$ đến $N$.
-Món đồ thứ $i$ có trọng lượng $W_i$ và giá trị $V_i$.
-Bạn có một chiếc balo với sức chứa tối đa là $S$.
+    statement: `Có N món đồ vật được đánh số từ 1 đến N.
+Món đồ thứ i có trọng lượng Wᵢ và giá trị Vᵢ.
+Bạn có một chiếc balo với sức chứa tối đa là S.
 Mỗi đồ vật bạn chỉ có thể chọn hoặc bỏ qua (chọn tối đa 1 lần).
-Hãy chọn một tập hợp các món đồ sao cho tổng trọng lượng của chúng không vượt quá sức chứa $S$ và tổng giá trị đạt được là lớn nhất có thể.`,
-    inputFormat: `Dòng 1: Hai số nguyên $N$ và $S$ ($1 \\le N \\le 100, 1 \\le S \\le 10^5$).
-$N$ dòng tiếp theo: Mỗi dòng gồm hai số nguyên $W_i, V_i$ ($1 \\le W_i \\le S, 1 \\le V_i \\le 10^9$).`,
+Hãy chọn một tập hợp các món đồ sao cho tổng trọng lượng của chúng không vượt quá sức chứa S và tổng giá trị đạt được là lớn nhất có thể.`,
+    inputFormat: `Dòng 1: Hai số nguyên N và S (1 ≤ N ≤ 100, 1 ≤ S ≤ 10⁵).
+N dòng tiếp theo: Mỗi dòng gồm hai số nguyên Wᵢ, Vᵢ (1 ≤ Wᵢ ≤ S, 1 ≤ Vᵢ ≤ 10⁹).`,
     outputFormat: `In ra giá trị lớn nhất có thể thu được.`,
-    constraints: `$N \\le 100, S \\le 10^5$. Thời gian chạy $\\le 1.0$ giây.`,
+    constraints: `N ≤ 100, S ≤ 10⁵. Thời gian chạy ≤ 1.0 giây.`,
     sampleInput: `4 7
 3 4
 4 5
@@ -1147,14 +1150,14 @@ if __name__ == "__main__":
     slug: 'day-con-tang-dai-nhat-lis',
     difficulty: 'MEDIUM',
     rating: 1400,
-    statement: `Cho một dãy số nguyên $A = (A_1, A_2, \\dots, A_N)$.
-Một dãy con của $A$ thu được bằng cách xóa đi một số phần tử (hoặc không xóa phần tử nào) và giữ nguyên thứ tự tương đối của các phần tử còn lại.
+    statement: `Cho một dãy số nguyên A = (A₁, A₂, ..., A_N).
+Một dãy con của A thu được bằng cách xóa đi một số phần tử (hoặc không xóa phần tử nào) và giữ nguyên thứ tự tương đối của các phần tử còn lại.
 Dãy con được gọi là tăng nghiêm ngặt nếu mỗi phần tử đều lớn hơn phần tử đứng ngay trước nó.
 Hãy tìm độ dài của dãy con tăng nghiêm ngặt dài nhất (Longest Increasing Subsequence).`,
-    inputFormat: `Dòng đầu tiên chứa số nguyên $N$ ($1 \\le N \\le 2 \\times 10^5$).
-Dòng thứ hai chứa $N$ số nguyên $A_1, A_2, \\dots, A_N$ ($-10^9 \\le A_i \\le 10^9$).`,
+    inputFormat: `Dòng đầu tiên chứa số nguyên N (1 ≤ N ≤ 2 × 10⁵).
+Dòng thứ hai chứa N số nguyên A₁, A₂, ..., A_N (-10⁹ ≤ Aᵢ ≤ 10⁹).`,
     outputFormat: `In ra độ dài của dãy con tăng dài nhất.`,
-    constraints: `$N \\le 2 \\times 10^5, |A_i| \\le 10^9$. Thời gian $\\le 1.0$ giây.`,
+    constraints: `N ≤ 2 × 10⁵, |Aᵢ| ≤ 10⁹. Thời gian ≤ 1.0 giây.`,
     sampleInput: `6
 10 20 9 33 21 50`,
     sampleOutput: `4`,
@@ -1202,13 +1205,13 @@ if __name__ == "__main__":
     slug: 'dem-thanh-phan-lien-thong-dsu',
     difficulty: 'MEDIUM',
     rating: 1350,
-    statement: `Có $N$ thành phố được đánh số từ $1$ đến $N$. Ban đầu không có con đường nào giữa các thành phố.
-Lần lượt có $M$ con đường hai chiều được xây dựng kết nối hai thành phố $U$ và $V$.
-Sau khi xây dựng tất cả $M$ con đường, hãy đếm số lượng vùng liên thông (nhóm các thành phố có thể đi lại được với nhau).`,
-    inputFormat: `Dòng 1: Hai số nguyên $N$ và $M$ ($1 \\le N \\le 10^5, 0 \\le M \\le 2 \\times 10^5$).
-$M$ dòng tiếp theo: Mỗi dòng chứa hai số nguyên $U, V$ biểu thị một con đường.`,
+    statement: `Có N thành phố được đánh số từ 1 đến N. Ban đầu không có con đường nào giữa các thành phố.
+Lần lượt có M con đường hai chiều được xây dựng kết nối hai thành phố U và V.
+Sau khi xây dựng tất cả M con đường, hãy đếm số lượng vùng liên thông (nhóm các thành phố có thể đi lại được với nhau).`,
+    inputFormat: `Dòng 1: Hai số nguyên N và M (1 ≤ N ≤ 10⁵, 0 ≤ M ≤ 2 × 10⁵).
+M dòng tiếp theo: Mỗi dòng chứa hai số nguyên U, V biểu thị một con đường.`,
     outputFormat: `In ra số thành phần liên thông còn lại.`,
-    constraints: `$N \\le 10^5, M \\le 2 \\times 10^5$.`,
+    constraints: `N ≤ 10⁵, M ≤ 2 × 10⁵.`,
     sampleInput: `5 3
 1 2
 2 3
@@ -1272,12 +1275,12 @@ if __name__ == "__main__":
     slug: 'duong-di-ngan-nhat-dijkstra',
     difficulty: 'HARD',
     rating: 1600,
-    statement: `Cho một đồ thị có hướng gồm $N$ đỉnh và $M$ cạnh, mỗi cạnh có trọng số không âm $W$.
-Hãy tìm độ dài đường đi ngắn nhất từ đỉnh $1$ đến đỉnh $N$. Nếu không có đường đi, in ra \`-1\`.`,
-    inputFormat: `Dòng 1: Hai số nguyên $N$ và $M$ ($1 \\le N \\le 10^5, 1 \\le M \\le 2 \\times 10^5$).
-$M$ dòng tiếp theo: Mỗi dòng gồm ba số nguyên $U, V, W$ ($1 \\le U, V \\le N, 0 \\le W \\le 10^9$) biểu thị cạnh từ $U$ đến $V$ có trọng số $W$.`,
+    statement: `Cho một đồ thị có hướng gồm N đỉnh và M cạnh, mỗi cạnh có trọng số không âm W.
+Hãy tìm độ dài đường đi ngắn nhất từ đỉnh 1 đến đỉnh N. Nếu không có đường đi, in ra \`-1\`.`,
+    inputFormat: `Dòng 1: Hai số nguyên N và M (1 ≤ N ≤ 10⁵, 1 ≤ M ≤ 2 × 10⁵).
+M dòng tiếp theo: Mỗi dòng gồm ba số nguyên U, V, W (1 ≤ U, V ≤ N, 0 ≤ W ≤ 10⁹) biểu thị cạnh từ U đến V có trọng số W.`,
     outputFormat: `In ra khoảng cách ngắn nhất, hoặc \`-1\`.`,
-    constraints: `$N \\le 10^5, M \\le 2 \\times 10^5, W \\le 10^9$. Thời gian $\\le 1.5$ giây.`,
+    constraints: `N ≤ 10⁵, M ≤ 2 × 10⁵, W ≤ 10⁹. Thời gian ≤ 1.5 giây.`,
     sampleInput: `4 4
 1 2 2
 2 3 3
@@ -1344,11 +1347,11 @@ if __name__ == "__main__":
     slug: 'phan-tu-lon-hon-dau-tien-ben-phai',
     difficulty: 'EASY',
     rating: 1100,
-    statement: `Cho dãy số nguyên $A$ gồm $N$ phần tử. Với mỗi phần tử $A_i$, hãy tìm phần tử đầu tiên đứng sau nó (bên phải nó) có giá trị lớn hơn $A_i$. Nếu không có phần tử nào lớn hơn, in ra \`-1\`.`,
-    inputFormat: `Dòng 1: Số nguyên $N$ ($1 \\le N \\le 10^5$).
-Dòng 2: $N$ số nguyên $A_1, A_2, \\dots, A_N$ ($-10^9 \\le A_i \\le 10^9$).`,
-    outputFormat: `In ra $N$ số nguyên là kết quả cho từng phần tử, cách nhau bởi khoảng trắng.`,
-    constraints: `$N \\le 10^5$. Thời gian $\\le 1.0$ giây.`,
+    statement: `Cho dãy số nguyên A gồm N phần tử. Với mỗi phần tử Aᵢ, hãy tìm phần tử đầu tiên đứng sau nó (bên phải nó) có giá trị lớn hơn Aᵢ. Nếu không có phần tử nào lớn hơn, in ra \`-1\`.`,
+    inputFormat: `Dòng 1: Số nguyên N (1 ≤ N ≤ 10⁵).
+Dòng 2: N số nguyên A₁, A₂, ..., A_N (-10⁹ ≤ Aᵢ ≤ 10⁹).`,
+    outputFormat: `In ra N số nguyên là kết quả cho từng phần tử, cách nhau bởi khoảng trắng.`,
+    constraints: `N ≤ 10⁵. Thời gian ≤ 1.0 giây.`,
     sampleInput: `4
 4 5 2 25`,
     sampleOutput: `5 25 25 -1`,
@@ -1396,14 +1399,14 @@ if __name__ == "__main__":
     slug: 'truy-van-gia-tri-nho-nhat-rmq',
     difficulty: 'HARD',
     rating: 1700,
-    statement: `Cho dãy số nguyên $A$ gồm $N$ phần tử và $Q$ thao tác:
-- Thao tác 1 ($1 \\ u \\ v$): Cập nhật giá trị tại phần tử $A_u = v$.
-- Thao tác 2 ($2 \\ l \\ r$): Tìm giá trị nhỏ nhất trong đoạn từ $A_l$ đến $A_r$.`,
-    inputFormat: `Dòng 1: Hai số nguyên $N, Q$ ($1 \\le N, Q \\le 10^5$).
-Dòng 2: $N$ số nguyên $A_1, A_2, \\dots, A_N$.
-$Q$ dòng tiếp theo mô tả thao tác.`,
+    statement: `Cho dãy số nguyên A gồm N phần tử và Q thao tác:
+- Thao tác 1 (1  u  v): Cập nhật giá trị tại phần tử Aᵤ = v.
+- Thao tác 2 (2  l  r): Tìm giá trị nhỏ nhất trong đoạn từ Aₗ đến Aᵣ.`,
+    inputFormat: `Dòng 1: Hai số nguyên N, Q (1 ≤ N, Q ≤ 10⁵).
+Dòng 2: N số nguyên A₁, A₂, ..., A_N.
+Q dòng tiếp theo mô tả thao tác.`,
     outputFormat: `Với mỗi thao tác 2, in ra giá trị nhỏ nhất trên một dòng.`,
-    constraints: `$N, Q \\le 10^5$. Thời gian $\\le 1.0$ giây.`,
+    constraints: `N, Q ≤ 10⁵. Thời gian ≤ 1.0 giây.`,
     sampleInput: `5 3
 3 1 4 2 5
 2 1 5

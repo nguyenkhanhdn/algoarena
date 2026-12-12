@@ -98,7 +98,7 @@ int sumArray(vector<int> a) { ... }
 // ✅ CHUẨN THI ĐẤU: Dùng const vector<int>& -> O(1) chỉ truyền con trỏ địa chỉ
 int sumArray(const vector<int>& a) { ... }
 \`\`\`
-Nếu hàm được gọi $10^5$ lần trong vòng lặp, việc quên dấu \`&\` sẽ biến thuật toán từ $O(N)$ thành $O(N^2)$, gây Time Limit Exceeded (TLE) ngay lập tức!
+Nếu hàm được gọi 10⁵ lần trong vòng lặp, việc quên dấu \`&\` sẽ biến thuật toán từ O(N) thành O(N²), gây Time Limit Exceeded (TLE) ngay lập tức!
 
 ### 3. Thiết kế hàm kiểm tra điều kiện (Predicate)
 Trong Python:
@@ -180,7 +180,7 @@ int countPrimes(const vector<long long>& arr) {
 ### 1. Bảng mã ASCII và Mảng đếm tần suất ký tự
 Mỗi ký tự tiếng Anh thường ('a'..'z') có thể ánh xạ về chỉ số từ 0 đến 25 bằng công thức:
 \`int index = s[i] - 'a';\`
-👉 Mảng đếm tần suất \`int count[26] = {0};\` cho phép kiểm tra số lần xuất hiện của từng ký tự trong $O(1)$!
+👉 Mảng đếm tần suất \`int count[26] = {0};\` cho phép kiểm tra số lần xuất hiện của từng ký tự trong O(1)!
 
 ### 2. Xâu đối xứng (Palindrome)
 Một xâu được gọi là xâu đối xứng nếu đọc từ trái sang phải hay từ phải sang trái đều giống nhau (ví dụ: \`"radar"\`, \`"level"\`, \`"abccba"\`).
@@ -198,8 +198,8 @@ bool isPalindrome(const string& s) {
 \`\`\`
 
 ### 3. Cạm bẫy nối xâu trong Python / C++
-Trong Python: Viết \`s = s + ch\` trong vòng lặp $N$ lần sẽ tạo ra bản sao mới của chuỗi ở mỗi bước, tốn $O(N^2)$ thời gian!
-👉 **Chuẩn thi đấu:** Gom ký tự vào danh sách và dùng \`"".join(chars)\` để đạt $O(N)$.
+Trong Python: Viết \`s = s + ch\` trong vòng lặp N lần sẽ tạo ra bản sao mới của chuỗi ở mỗi bước, tốn O(N²) thời gian!
+👉 **Chuẩn thi đấu:** Gom ký tự vào danh sách và dùng \`"".join(chars)\` để đạt O(N).
     `,
     pseudocode: `HÀM KiemTraDoiXung(S):
     left = 0
@@ -264,8 +264,8 @@ bool isPalindrome(const string& s) {
     prerequisites: ['Phép chia lấy dư %', 'Vòng lặp while', 'Độ phức tạp thuật toán'],
     content: `
 ### 1. Ước chung lớn nhất (GCD) & Thuật toán Euclid
-Định lý Euclid: $\\gcd(a, b) = \\gcd(b, a \\pmod b)$ với điều kiện dừng $\\gcd(a, 0) = a$.
-Độ phức tạp chỉ tốn $O(\\log(\\min(a, b)))$.
+Định lý Euclid: gcd(a, b) = gcd(b, a mod b) với điều kiện dừng gcd(a, 0) = a.
+Độ phức tạp chỉ tốn O(log(min(a, b))).
 \`\`\`cpp
 long long gcd(long long a, long long b) {
     while (b != 0) {
@@ -281,14 +281,14 @@ long long lcm(long long a, long long b) {
 \`\`\`
 
 ### 2. Sàng số nguyên tố Eratosthenes
-Để kiểm tra nguyên tố cho nhiều số tới $N = 10^7$, dùng mảng đánh dấu:
+Để kiểm tra nguyên tố cho nhiều số tới N = 10⁷, dùng mảng đánh dấu:
 - Khởi tạo \`isPrime[0..N] = true\`, đánh dấu \`isPrime[0] = isPrime[1] = false\`.
-- Với mỗi số $i$ từ 2, nếu $i$ là nguyên tố thì gạch bỏ mọi bội số $i \\times i, i \\times (i+1), \\dots \\le N$.
+- Với mỗi số i từ 2, nếu i là nguyên tố thì gạch bỏ mọi bội số i × i, i × (i+1), ... ≤ N.
 
 ### 3. Lũy thừa nhị phân (Binary Exponentiation)
-Tính $A^B \\pmod M$ với $B \\le 10^{18}$ trong $O(\\log B)$ bước:
-- Nếu $B$ chẵn: $A^B = (A^{B/2})^2$
-- Nếu $B$ lẻ: $A^B = A \\times A^{B-1}$
+Tính A^B mod M với B ≤ 10¹⁸ trong O(log B) bước:
+- Nếu B chẵn: A^B = (A^B/2)²
+- Nếu B lẻ: A^B = A × A^B-1
     `,
     pseudocode: `HÀM LuuThuaNhiPhan(a, b, m):
     ans = 1
@@ -366,19 +366,19 @@ long long powerMod(long long a, long long b, long long m) {
 ### 1. Trực giác Đệ Quy (Recursion Intuition)
 Đệ quy là phương pháp lập trình trong đó **một hàm tự gọi chính nó** để giải quyết một bài toán con tương tự nhưng có kích thước nhỏ hơn.
 Mọi hàm đệ quy bắt buộc phải có 2 phần:
-1. **Trường hợp cơ sở (Base Case):** Điểm dừng của bài toán mà đáp án có thể tìm ra trực tiếp mà không cần gọi đệ quy thêm (ví dụ $0! = 1$ hoặc $N = 1$).
-2. **Bước đệ quy (Recursive Step):** Biến đổi bài toán hiện tại về bài toán con nhỏ hơn (ví dụ $N! = N \\times (N-1)!$).
+1. **Trường hợp cơ sở (Base Case):** Điểm dừng của bài toán mà đáp án có thể tìm ra trực tiếp mà không cần gọi đệ quy thêm (ví dụ 0! = 1 hoặc N = 1).
+2. **Bước đệ quy (Recursive Step):** Biến đổi bài toán hiện tại về bài toán con nhỏ hơn (ví dụ N! = N × (N-1)!).
 
 ### 2. Cạm bẫy Tràn Ngăn Xếp (Stack Overflow)
 Mỗi lần hàm đệ quy được gọi, hệ điều hành cấp phát một khung bộ nhớ trên **Call Stack**.
-Nếu bạn quên viết Base Case hoặc đệ quy quá sâu ($N > 10^5$ trong C++ hoặc $N > 1000$ trong Python), chương trình sẽ bị ngắt đột ngột (Runtime Error / Segmentation Fault).
+Nếu bạn quên viết Base Case hoặc đệ quy quá sâu (N > 10⁵ trong C++ hoặc N > 1000 trong Python), chương trình sẽ bị ngắt đột ngột (Runtime Error / Segmentation Fault).
 
 ### 3. Bài toán Tháp Hà Nội (Tower of Hanoi)
-Chuyển $N$ đĩa từ cọc A sang cọc C thông qua cọc B:
-- Bước 1: Chuyển $N-1$ đĩa trên từ A sang B (lấy C làm phụ).
+Chuyển N đĩa từ cọc A sang cọc C thông qua cọc B:
+- Bước 1: Chuyển N-1 đĩa trên từ A sang B (lấy C làm phụ).
 - Bước 2: Chuyển đĩa lớn nhất còn lại từ A sang C.
-- Bước 3: Chuyển $N-1$ đĩa từ B sang C (lấy A làm phụ).
-👉 Tổng số bước luôn là $2^N - 1$.
+- Bước 3: Chuyển N-1 đĩa từ B sang C (lấy A làm phụ).
+👉 Tổng số bước luôn là 2ᴺ - 1.
     `,
     pseudocode: `HÀM ThapHaNoi(N, cocNguon, cocDich, cocTrungGian):
     NẾU N == 1 THÌ:
@@ -464,12 +464,12 @@ void Try(int i) {
 \`\`\`
 
 ### 2. Các mô hình vét cạn quan trọng trong đề thi
-1. **Sinh cấu hình nhị phân độ dài $N$:** Không gian nghiệm $2^N$. Dùng chọn tập con đồ vật hoặc bài toán Balo khi $N \\le 20$.
-2. **Sinh hoán vị $N$ phần tử:** Không gian nghiệm $N!$. Dùng mảng \`used[x]\` để đánh dấu phần tử đã chọn.
-3. **Bài toán $N$ Quân Hậu:** Đặt $N$ quân hậu vào ma trận $N \\times N$ sao cho không ăn nhau trên cùng cột, đường chéo xuôi và đường chéo ngược.
+1. **Sinh cấu hình nhị phân độ dài N:** Không gian nghiệm 2ᴺ. Dùng chọn tập con đồ vật hoặc bài toán Balo khi N ≤ 20.
+2. **Sinh hoán vị N phần tử:** Không gian nghiệm N!. Dùng mảng \`used[x]\` để đánh dấu phần tử đã chọn.
+3. **Bài toán N Quân Hậu:** Đặt N quân hậu vào ma trận N × N sao cho không ăn nhau trên cùng cột, đường chéo xuôi và đường chéo ngược.
 
 ### 3. Kỹ thuật Nhánh Cận (Branch and Bound)
-Nếu tại bước thứ $i$, chi phí hiện tại cộng với ước lượng tối thiểu ở các bước còn lại đã **vượt quá đáp án tối ưu đã tìm được**, ta ngắt ngay nhánh duyệt (Prune), không đi sâu tiếp.
+Nếu tại bước thứ i, chi phí hiện tại cộng với ước lượng tối thiểu ở các bước còn lại đã **vượt quá đáp án tối ưu đã tìm được**, ta ngắt ngay nhánh duyệt (Prune), không đi sâu tiếp.
     `,
     pseudocode: `HÀM Try(i):
     CHO j TỪ 1 ĐẾN M:
@@ -543,13 +543,13 @@ export const supplementaryProblems: Problem[] = [
     fileIoName: 'PALIN',
     difficulty: 'EASY',
     rating: 950,
-    statement: `Cho một xâu ký tự $S$ có thể chứa chữ cái in hoa, in thường, chữ số, khoảng trắng và các dấu câu.
+    statement: `Cho một xâu ký tự S có thể chứa chữ cái in hoa, in thường, chữ số, khoảng trắng và các dấu câu.
 Một xâu được coi là đối xứng (Palindrome) nếu khi ta loại bỏ tất cả các ký tự không phải là chữ cái và chữ số (chỉ giữ lại ký tự \`isalnum\`), đồng thời chuyển tất cả chữ cái về dạng chữ thường, thì xâu đọc xuôi hay đọc ngược đều hoàn toàn giống nhau.
 
-Nhiệm vụ của bạn là kiểm tra xem xâu $S$ có phải là xâu đối xứng hay không. In ra \`YES\` nếu đúng, ngược lại in ra \`NO\`.`,
-    inputFormat: `Gồm một dòng duy nhất chứa xâu ký tự $S$ ($1 \\le |S| \\le 10^5$).`,
-    outputFormat: `In ra \`YES\` nếu $S$ là xâu đối xứng, ngược lại in ra \`NO\`.`,
-    constraints: `$1 \\le |S| \\le 10^5$. Thời gian chạy $\\le 1.0$ giây.`,
+Nhiệm vụ của bạn là kiểm tra xem xâu S có phải là xâu đối xứng hay không. In ra \`YES\` nếu đúng, ngược lại in ra \`NO\`.`,
+    inputFormat: `Gồm một dòng duy nhất chứa xâu ký tự S (1 ≤ |S| ≤ 10⁵).`,
+    outputFormat: `In ra \`YES\` nếu S là xâu đối xứng, ngược lại in ra \`NO\`.`,
+    constraints: `1 ≤ |S| ≤ 10⁵. Thời gian chạy ≤ 1.0 giây.`,
     sampleInput: `A man, a plan, a canal: Panama`,
     sampleOutput: `YES`,
     sampleExplanation: `Sau khi loại bỏ dấu cách và dấu câu, chuyển về chữ thường, xâu trở thành "amanaplanacanalpanama" là một xâu đối xứng hoàn hảo.`,
@@ -632,14 +632,14 @@ int main() {
     fileIoName: 'PRIME',
     difficulty: 'EASY',
     rating: 1050,
-    statement: `Cho một số nguyên dương $N$.
-Hãy phân tích số $N$ thành tích của các thừa số nguyên tố theo định dạng:
-$p_1\\text{\\textasciicircum}e_1 \\times p_2\\text{\\textasciicircum}e_2 \\times \\dots \\times p_k\\text{\\textasciicircum}e_k$
-trong đó $p_1 < p_2 < \\dots < p_k$ là các số nguyên tố tăng dần và $e_i$ là số mũ tương ứng.
+    statement: `Cho một số nguyên dương N.
+Hãy phân tích số N thành tích của các thừa số nguyên tố theo định dạng:
+p₁^e₁ × p₂^e₂ × ... × pₖ^eₖ
+trong đó p₁ < p₂ < ... < pₖ là các số nguyên tố tăng dần và eᵢ là số mũ tương ứng.
 Định dạng in ra: các cặp được nối với nhau bằng chuỗi \` * \` (dấu sao có khoảng trắng hai bên), ví dụ \`2^2 * 3^1 * 5^1\`.`,
-    inputFormat: `Gồm một số nguyên dương $N$ ($2 \\le N \\le 10^{12}$).`,
-    outputFormat: `In ra xâu biểu diễn tích các thừa số nguyên tố của $N$.`,
-    constraints: `$2 \\le N \\le 10^{12}$. Thời gian chạy $\\le 1.0$ giây.`,
+    inputFormat: `Gồm một số nguyên dương N (2 ≤ N ≤ 10¹²).`,
+    outputFormat: `In ra xâu biểu diễn tích các thừa số nguyên tố của N.`,
+    constraints: `2 ≤ N ≤ 10¹². Thời gian chạy ≤ 1.0 giây.`,
     sampleInput: `60`,
     sampleOutput: `2^2 * 3^1 * 5^1`,
     sampleExplanation: `60 = 2^2 * 3^1 * 5^1 = 4 * 3 * 5.`,
@@ -728,18 +728,18 @@ int main() {
     difficulty: 'MEDIUM',
     rating: 1150,
     statement: `Số siêu nguyên tố là số nguyên tố mà khi xóa lần lượt từng chữ số từ bên phải sang bên trái thì các số thu được ở mọi bước đều vẫn là số nguyên tố.
-Ví dụ: $233$ là số siêu nguyên tố vì:
-- $233$ là số nguyên tố.
-- Xóa chữ số 3 ở hàng đơn vị được $23$ là số nguyên tố.
-- Xóa tiếp chữ số 3 được $2$ cũng là số nguyên tố.
+Ví dụ: 233 là số siêu nguyên tố vì:
+- 233 là số nguyên tố.
+- Xóa chữ số 3 ở hàng đơn vị được 23 là số nguyên tố.
+- Xóa tiếp chữ số 3 được 2 cũng là số nguyên tố.
 
-Yêu cầu bài toán: Cho số nguyên dương $N$ ($1 \\le N \\le 6$). Hãy tìm và in ra tất cả các số siêu nguyên tố có đúng $N$ chữ số theo thứ tự tăng dần, cách nhau bởi khoảng trắng.
+Yêu cầu bài toán: Cho số nguyên dương N (1 ≤ N ≤ 6). Hãy tìm và in ra tất cả các số siêu nguyên tố có đúng N chữ số theo thứ tự tăng dần, cách nhau bởi khoảng trắng.
 Bài toán yêu cầu bạn tổ chức chương trình bằng cách thiết kế hàm con:
 - Hàm \`bool isPrime(int x)\`: Kiểm tra một số nguyên có phải là số nguyên tố hay không.
 - Hàm sinh/đệ quy mở rộng chữ số hợp lệ.`,
-    inputFormat: `Gồm một số nguyên dương $N$ ($1 \\le N \\le 6$).`,
-    outputFormat: `In ra các số siêu nguyên tố có $N$ chữ số cách nhau bởi một dấu cách trên một dòng.`,
-    constraints: `$1 \\le N \\le 6$. Thời gian $\\le 1.0$ giây.`,
+    inputFormat: `Gồm một số nguyên dương N (1 ≤ N ≤ 6).`,
+    outputFormat: `In ra các số siêu nguyên tố có N chữ số cách nhau bởi một dấu cách trên một dòng.`,
+    constraints: `1 ≤ N ≤ 6. Thời gian ≤ 1.0 giây.`,
     sampleInput: `2`,
     sampleOutput: `23 29 31 37 53 59 71 73 79`,
     sampleExplanation: `Các số có 2 chữ số siêu nguyên tố: 23, 29, 31, 37, 53, 59, 71, 73, 79. Cả 2 chữ số và chữ số đầu tiên của chúng đều là số nguyên tố.`,
@@ -851,16 +851,16 @@ int main() {
     difficulty: 'EASY',
     rating: 1000,
     statement: `Bài toán Tháp Hà Nội là bài toán kinh điển về tư duy đệ quy:
-Có $3$ cọc $A, B, C$ và $N$ chiếc đĩa có kích thước khác nhau ban đầu được đặt ở cọc $A$ theo thứ tự đĩa nhỏ nằm trên đĩa lớn.
+Có 3 cọc A, B, C và N chiếc đĩa có kích thước khác nhau ban đầu được đặt ở cọc A theo thứ tự đĩa nhỏ nằm trên đĩa lớn.
 Quy tắc di chuyển:
-1. Mỗi lần chỉ được di chuyển đúng $1$ chiếc đĩa trên cùng của một cọc sang cọc khác.
+1. Mỗi lần chỉ được di chuyển đúng 1 chiếc đĩa trên cùng của một cọc sang cọc khác.
 2. Không bao giờ được đặt đĩa lớn hơn lên trên đĩa nhỏ hơn.
 
-Yêu cầu: Hãy tìm số bước di chuyển tối thiểu và liệt kê thứ tự từng bước di chuyển đĩa để chuyển toàn bộ $N$ đĩa từ cọc $A$ sang cọc $C$ (sử dụng cọc $B$ làm trung gian).`,
-    inputFormat: `Gồm một số nguyên dương $N$ ($1 \\le N \\le 15$).`,
-    outputFormat: `Dòng đầu tiên in ra số bước di chuyển tối thiểu ($K = 2^N - 1$).
-$K$ dòng tiếp theo, mỗi dòng in theo định dạng \`X -> Y\` biểu thị bước di chuyển một chiếc đĩa từ cọc $X$ sang cọc $Y$.`,
-    constraints: `$1 \\le N \\le 15$. Thời gian chạy $\\le 1.0$ giây.`,
+Yêu cầu: Hãy tìm số bước di chuyển tối thiểu và liệt kê thứ tự từng bước di chuyển đĩa để chuyển toàn bộ N đĩa từ cọc A sang cọc C (sử dụng cọc B làm trung gian).`,
+    inputFormat: `Gồm một số nguyên dương N (1 ≤ N ≤ 15).`,
+    outputFormat: `Dòng đầu tiên in ra số bước di chuyển tối thiểu (K = 2ᴺ - 1).
+K dòng tiếp theo, mỗi dòng in theo định dạng \`X -> Y\` biểu thị bước di chuyển một chiếc đĩa từ cọc X sang cọc Y.`,
+    constraints: `1 ≤ N ≤ 15. Thời gian chạy ≤ 1.0 giây.`,
     sampleInput: `2`,
     sampleOutput: `3
 A -> B
@@ -932,12 +932,12 @@ int main() {
     fileIoName: 'NQUEEN',
     difficulty: 'MEDIUM',
     rating: 1300,
-    statement: `Bài toán $N$ Quân Hậu là bài toán mẫu mực của thuật toán Vét cạn & Quay lui:
-Cho một bàn cờ kích thước $N \\times N$. Hãy đếm số cách đặt $N$ quân hậu lên bàn cờ sao cho không có hai quân hậu nào có thể tấn công lẫn nhau.
+    statement: `Bài toán N Quân Hậu là bài toán mẫu mực của thuật toán Vét cạn & Quay lui:
+Cho một bàn cờ kích thước N × N. Hãy đếm số cách đặt N quân hậu lên bàn cờ sao cho không có hai quân hậu nào có thể tấn công lẫn nhau.
 Theo luật cờ vua, hai quân hậu tấn công lẫn nhau nếu chúng nằm trên cùng một hàng, cùng một cột, hoặc cùng một đường chéo.`,
-    inputFormat: `Gồm một số nguyên dương $N$ ($1 \\le N \\le 12$).`,
+    inputFormat: `Gồm một số nguyên dương N (1 ≤ N ≤ 12).`,
     outputFormat: `In ra một số nguyên duy nhất là số cách đặt thỏa mãn.`,
-    constraints: `$1 \\le N \\le 12$. Thời gian chạy $\\le 1.0$ giây.`,
+    constraints: `1 ≤ N ≤ 12. Thời gian chạy ≤ 1.0 giây.`,
     sampleInput: `4`,
     sampleOutput: `2`,
     sampleExplanation: `Với bàn cờ 4x4 có đúng 2 cấu hình đặt 4 quân hậu không ăn nhau: (2, 4, 1, 3) và (3, 1, 4, 2).`,
